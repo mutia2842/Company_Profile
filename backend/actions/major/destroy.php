@@ -1,0 +1,31 @@
+<?php
+include '../../app.php';
+include './show.php';
+
+$storages = "../../../storages/major";
+
+// Hpus gambar lama jika ada
+if (!empty($major_imageNew->major_image) && file_exists($storages . $major_imageNew->major_image)) {
+    unlink($storages . $major->major_image);
+}
+
+// hapus data
+$qDelete = "DELETE FROM majors WHERE id = '$major->id'";
+$result = mysqli_query($connect, $qDelete) or die(mysqli_error($connect));
+
+//  cek apakah data berhasil di hapus atau tidak
+if ($result) {
+    echo "
+                <script>
+                    alert('Data Berhasil Dihapus');
+                    window.location.href='../../pages/major/index.php';
+                </script>
+            ";
+} else {
+    echo "
+                <script>
+                    alert('Data Gagal Dihapus');
+                    window.location.href='../../pages/major/index.php';
+                </script>
+            ";
+}
